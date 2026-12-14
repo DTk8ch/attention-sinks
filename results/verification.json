@@ -1,0 +1,44 @@
+{
+  "environment": {
+    "python": "3.14.10",
+    "pytorch": "2.15.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "hardware": "AMD Ryzen 5 5600X 6-Core Processor",
+    "device": "cpu",
+    "cpu_threads_per_run": 1
+  },
+  "current_run": {
+    "models": {
+      "early": 24,
+      "fixed_1500": 24
+    },
+    "exact_baseline_rows": {
+      "early/evaluation.csv": 30,
+      "fixed_1500/evaluation.csv": 30,
+      "early/learning_curves.csv": 54,
+      "early/attention_grid.csv": 1536
+    },
+    "comparison": "All retained fields, including step counts and stopping outcomes, matched the prior independent runs exactly.",
+    "appendix_f": {
+      "max_output_abs_error": 1.6653345369377348e-15,
+      "max_weight_abs_error": 0.0,
+      "atol": 1e-12
+    },
+    "jupyter": "JupyterLab missing and PyPI DNS resolution failed. Clean sequential Python execution passed.",
+    "elapsed_seconds": 116.3,
+    "figures_rebuilt_from_csv": 3,
+    "clean_run_all_replay": "All saved CSVs and PNGs matched byte-for-byte."
+  },
+  "historical_reference_comparison": {
+    "author_revision": "257d214ee5492f252b147f0bd27bf7c5bcf1a119",
+    "float32_and_float64_max_absolute_difference": {
+      "weights": 0.0,
+      "outputs": 0.0,
+      "gradients": 0.0
+    },
+    "five_update_adam_replay": "Exact histories and final parameters for both variants.",
+    "full_sweep": "48 runs matched the author-model training metrics, held-out metrics, attention grids and BOS diagnostics exactly."
+  },
+  "pilot": "Softmax at length 64 reached the 1,200-update pilot cap. The main early-stopping cap was 3,000 updates."
+}
