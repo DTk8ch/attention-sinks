@@ -1,0 +1,119 @@
+{
+  "python": "3.13.5",
+  "torch": "2.10.0+cpu",
+  "completed_extension_models": 12,
+  "depths": [
+    1,
+    2
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "budget": 1500,
+  "baseline_control_rows_verified": 6,
+  "baseline_metrics_absolute_tolerance": 1e-12,
+  "analytical_check": "passed",
+  "extension_checks": "passed",
+  "plots_generated": true,
+  "full_original_48_rerun": false,
+  "depth_4": "not completed; omitted from final experiment",
+  "extension_full_rerun": false,
+  "ai_assistance": "ChatGPT assisted with extension code, execution, and notes; independently review and disclose as required.",
+  "refactor_review": {
+    "environment": {
+      "python": "3.12.3",
+      "torch": "2.15.0+cpu",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "hardware": "AMD Ryzen 5 PRO 3500U",
+      "device": "CPU",
+      "torch_threads_per_process": 1
+    },
+    "code_reference": "origin/main at 9d3c961 plus the local extension prototype before review",
+    "clean_execution": {
+      "executor": "nbclient with a fresh headless Jupyter kernel",
+      "completed_models": {
+        "early": 24,
+        "fixed_1500": 24,
+        "depth_2": 6
+      },
+      "reused_fixed_length_16_models": 6,
+      "elapsed_seconds": 887.6,
+      "final_plot_cell": "Replayed after presentation edits against the saved CSVs in an independent Jupyter kernel."
+    },
+    "independent_repeat": {
+      "executor": "Fresh Python processes partitioned by training length; the length-16 process also ran the extensions.",
+      "completed_models": 54,
+      "comparison": "The 11 CSVs matched the clean Jupyter sweep byte for byte. The six figures rebuilt from those CSVs matched between repeats."
+    },
+    "pre_refactor_replay": {
+      "completed_models": {
+        "original_sweep": 48,
+        "extension_prototype": 12
+      },
+      "comparison": "On the review CPU, the four original sweep CSVs and all comparable extension fields matched the refactored runs exactly."
+    },
+    "comparisons_with_published_artifacts": {
+      "original_sweep": "The historical CSVs and figures are retained. The length-16, length-32, and length-64 evaluation rows, attention grid, and learning curves matched exactly. At length 8, both the pre-refactor and refactored runs reproduced the same numerical differences from the historical CSVs.",
+      "fixed_relu_length_8_seed_1_final_batch_max_abs_error": {
+        "historical": 0.003928482532501221,
+        "review": 0.005790829658508301
+      },
+      "extension": "Historical depth, layer, and ablation values matched exactly. The length generalization table differed by at most 2.2737367544323206e-13 in trigger MSE and 2.9103830456733704e-11 in mean late no-op L2. The current tables add initial layer diagnostics and late no-op counts and maxima.",
+      "extension_csv_fields_renamed": {
+        "nontrigger_l2": "mean_nontrigger_output_l2",
+        "max_token_l2": "max_observed_token_l2_error"
+      }
+    },
+    "checks": {
+      "notebook_format_and_clean_state": "passed",
+      "dataset_causality_and_attention": "passed",
+      "appendix_f_max_output_abs_error": 1.6653345369377348e-15,
+      "appendix_f_max_weight_abs_error": 0.0,
+      "bos_value_key_and_layer_interventions": "passed",
+      "theorem_2_coverage_and_late_position_masks": "passed",
+      "six_reused_controls": "matched across the fixed sweep, depth-1 evaluation, and train-length generalization evaluation",
+      "published_figures": "All six matched independent rendering from their published CSVs pixel for pixel.",
+      "readme_and_notebook_results": "checked against published CSVs"
+    },
+    "python_lines": {
+      "prototype": 431,
+      "refactored": 532
+    }
+  },
+  "simplification_review": {
+    "completed_models": {
+      "early": 24,
+      "fixed_1500": 24,
+      "depth_2": 6
+    },
+    "reference": "Previous review's reproduced CPU runs in refactor_review.",
+    "executor": "Fresh Python processes partitioned by training length and, at length 64, seed.",
+    "csv_comparison": "Nine tables match byte for byte. Both ablation tables match after expanding each shared intact row by intervention layer.",
+    "ablation_rows_before_after": {
+      "depth_1": [
+        18,
+        18
+      ],
+      "depth_2": [
+        36,
+        30
+      ]
+    },
+    "figures": "All 46 plotted series match the previous reproduced run in x, y and error bars. The attention heatmaps and learning curves also match byte for byte.",
+    "checks": [
+      "Notebook format and clean state",
+      "Dataset and causal masking",
+      "BOS value removal, key blocking, and intervention layer",
+      "Appendix F",
+      "Theorem 2 coverage and late-position masks",
+      "Historical files and provenance preserved"
+    ],
+    "python_lines": {
+      "before": 532,
+      "after": 520
+    }
+  }
+}
